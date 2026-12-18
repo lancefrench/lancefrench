@@ -1,0 +1,26 @@
+name: Update Readwise Books
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    name: Update README with Readwise Books
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lancefrench/readwise-books-profile@main
+        with:
+          token: ${{ secrets.READWISE_BOOKS_TOKEN }}
+          shelf: currently_reading
+          layout: readwise-cards
+          progress_bar: "true"
+          show_pages: "true"
+          sort_by: ">progress"
+          max_books: "6"
+          comment_tag_name: "READWISE-BOOKS"
+          assets_dir: ".github/readwise-assets"
