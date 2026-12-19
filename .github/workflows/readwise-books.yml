@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lancefrench/readwise-books-profile@main
+      - uses: lancefrench/readwise-books-profile@v0.1.0
         with:
           token: ${{ secrets.READWISE_BOOKS_TOKEN }}
           shelf: currently_reading
